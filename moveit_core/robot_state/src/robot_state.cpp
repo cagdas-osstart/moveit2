@@ -1227,14 +1227,6 @@ void RobotState::getAttachedBodies(std::vector<const AttachedBody*>& attached_bo
 
 void RobotState::getAttachedBodies(std::map<std::string, const AttachedBody*>& attached_bodies) const
 {
-  attached_bodies.clear();
-  for (const auto& it : attached_body_map_)
-  {
-    if (it.second && !it.first.empty())
-    {
-      attached_bodies[it.first] = it.second.get();
-    }
-  }
 }
 
 void RobotState::getAttachedBodies(std::vector<const AttachedBody*>& attached_bodies, const JointModelGroup* group) const
